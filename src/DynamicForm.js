@@ -4,7 +4,7 @@ const DynamicForm = () => {
   const [formInput, setFormInput] = useState("");
   const [charCount, setCharCount] = useState(0);
 
-  let submittedInput = "";
+  let [submittedInput, setSubmittedInput] = useState("");
 
   const handleInputChange = (event) => {
     setFormInput(event.target.value)
@@ -20,7 +20,7 @@ const DynamicForm = () => {
   };
 
   const handleSubmit = () => {
-    
+    setSubmittedInput(formInput)
 
   };
 
