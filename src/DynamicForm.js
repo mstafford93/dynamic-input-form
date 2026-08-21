@@ -20,11 +20,11 @@ const DynamicForm = () => {
   };
 
   const handleSubmit = () => {
-    setSubmittedInput(formInput)
-
     if (charCount < 5) {
         return alert("Message too short")
     }
+
+    setSubmittedInput(formInput)
   };
 
 
