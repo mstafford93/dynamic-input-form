@@ -5,6 +5,7 @@ const DynamicForm = () => {
 
   const handleInputChange = (event) => {
     setFormInput(event.target.value)
+    //console.log(event.target.value)
   };
 
   const handleReset = () => {
