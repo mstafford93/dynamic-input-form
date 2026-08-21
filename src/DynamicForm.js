@@ -2,14 +2,26 @@ import React, { useState } from 'react';
 
 const DynamicForm = () => {
   const [formInput, setFormInput] = useState("");
+  const [charCount, setCharCount] = useState(0);
+
+  let submittedInput = "";
 
   const handleInputChange = (event) => {
     setFormInput(event.target.value)
     //console.log(event.target.value)
+
+    let number = event.target.value.length
+    setCharCount(number);
   };
 
   const handleReset = () => {
     setFormInput("")
+    setCharCount(0)
+  };
+
+  const handleSubmit = () => {
+    
+
   };
 
   return (
@@ -22,9 +34,13 @@ const DynamicForm = () => {
         placeholder="Type something..."
       />
       <button onClick={handleReset}>Reset</button>
+      <button onClick={handleSubmit}>Submit</button>
       <div>
         <h2>Current Input:</h2>
         <p>{formInput}</p>
+        <p>Number of characters: {charCount}</p>
+        <h2>Submitted input:</h2>
+        <p>{submittedInput}</p>
       </div>
     </div>
   );
