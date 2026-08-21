@@ -4,7 +4,7 @@ const DynamicForm = () => {
   const [formInput, setFormInput] = useState("");
   const [charCount, setCharCount] = useState(0);
 
-  let [submittedInput, setSubmittedInput] = useState("");
+  const [submittedInput, setSubmittedInput] = useState("");
 
   const handleInputChange = (event) => {
     setFormInput(event.target.value)
@@ -22,7 +22,11 @@ const DynamicForm = () => {
   const handleSubmit = () => {
     setSubmittedInput(formInput)
 
+    if (charCount < 5) {
+        return alert("Message too short")
+    }
   };
+
 
   return (
     <div>
