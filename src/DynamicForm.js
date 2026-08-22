@@ -4,7 +4,7 @@ const DynamicForm = () => {
   const [formInput, setFormInput] = useState("");
   const [charCount, setCharCount] = useState(0);
 
-  const [submittedInput, setSubmittedInput] = useState("");
+  const [listItem, setListItem] = useState([]);
 
   const handleInputChange = (event) => {
     setFormInput(event.target.value)
@@ -24,8 +24,10 @@ const DynamicForm = () => {
         return alert("Message too short")
     }
 
-    setSubmittedInput(formInput)
+    setListItem([...listItem, formInput])
   };
+
+ 
 
 
   return (
@@ -44,7 +46,9 @@ const DynamicForm = () => {
         <p>{formInput}</p>
         <p>Number of characters: {charCount}</p>
         <h2>Submitted input:</h2>
-        <p>{submittedInput}</p>
+        <ul>
+          {listItem.map((item, index) => <li key={index}>{item}</li>)}
+        </ul>
       </div>
     </div>
   );
